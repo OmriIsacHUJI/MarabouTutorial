@@ -157,7 +157,7 @@ def get_true_classification(
     else:
         network_input = example_input.reshape(concrete_shape)
 
-    network_input = network_input.astype(np.float64)
+    network_input = network_input.astype(np.float32)
 
     outputs = session.run(None, {input_name: network_input})
 
@@ -213,6 +213,14 @@ def main():
         num_of_outputs=num_of_outputs
     )
 
+   # TODO add input property here
+
+    vnnlib.append( create_robustness_output_property(
+            true_classification_index,
+            num_of_outputs
+        )
+    )
+
     # ========================================================
     # YOUR TURN:
     #
@@ -232,6 +240,9 @@ def main():
     #         true_classification_index,
     #         num_of_outputs
     #     )
+    #
+    # HINT Disjucntion in VNNLIB is defined by:
+    #       (assert (or (PHI_1) ... (PHI_N) ))
     #
     # to describe an adversarial output in which the network
     # no longer preserves the original classification.
