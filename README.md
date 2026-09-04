@@ -15,8 +15,7 @@ The tutorial includes instructions to:
 
 # 1. Building Marabou
 
-In order to run Marabou, you will need to use a **Linux environment**.
-
+In order to build Marabou, you will need to use a **Linux environment**, running CMake of version 3.16 or later. 
 Clone the Marabou repository:
 
 ```bash
@@ -31,6 +30,11 @@ mkdir build
 cd build
 cmake ../
 cmake --build ./
+```
+To enable multiprocess build with *N* processes, you can also run:
+
+```
+cmake --build . -j N
 ```
 
 > **Note:** Building Marabou from source may take a while, depending on your machine. While the compilation is running, you are encouraged to proceed independently to **Section 2** and begin working on the VNN-LIB property-generation exercise.
