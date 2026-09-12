@@ -2,7 +2,7 @@
 
 Welcome to the tutorial **formal verification of deep neural networks using Marabou**.
 
-[Marabou](https://github.com/NeuralNetworkVerification/Marabou) is a neural network verifier that can analyze properties of trained neural networks. In this tutorial, we will use Marabou to verify a simple **local adversarial robustness** properties expressed in the VNN-LIB format.
+[Marabou](https://github.com/NeuralNetworkVerification/Marabou) is a neural network verifier that can analyze properties of trained neural networks. In this tutorial, we will use Marabou to verify simple **local adversarial robustness** properties expressed in the VNN-LIB format.
 
 The tutorial includes instructions to:
 
@@ -39,22 +39,16 @@ cmake --build . -j N
 
 > **Note:** Building Marabou from source may take a while, depending on your machine. While the compilation is running, you are encouraged to proceed independently to **Section 2** and begin working on the VNN-LIB property-generation exercise.
 
-After compilation, return to the repository root:
-
-```bash
-cd ..
-```
-
 The Marabou executable should now be available at:
 
 ```text
-./build/Marabou
+./Marabou
 ```
 
 You can verify the installation by running:
 
 ```bash
-./build/Marabou --help
+./Marabou --help
 ```
 
 ---
@@ -67,7 +61,7 @@ This repository contains the following script:
 VNNLIB_generation.py
 ```
 
-The script provides several helper functions for constructing VNN-LIB properties. Your task is to complete the missing parts of the script and use them to construct a **local adversarial robustness property** as follows: 
+The script provides several helper functions. Your task is to complete the missing parts of the script and use them to construct a **local adversarial robustness property** as follows: 
 
 A. For each network input, constrain the corresponding VNN-LIB variable to an epsilon-sized neighborhood around the supplied example input:
 
@@ -86,11 +80,7 @@ create_robustness_output_property(
 
 so that the generated property searches for an input whose classification differs from the original classification.
 
-Generate several properties using different values of:
-
-```python
-EPSILON
-```
+Generate several properties using different values of Epsilon.
 
 Try both small and large epsilon values, with the goal of obtaining both **SAT** and **UNSAT** queries.
 
@@ -101,7 +91,7 @@ Try both small and large epsilon values, with the goal of obtaining both **SAT**
 Run Marabou by providing the ONNX network and the generated VNN-LIB property:
 
 ```bash
-./build/Marabou <network.onnx> <property.vnnlib>
+./Marabou <network.onnx> <property.vnnlib>
 ```
 
 Run Marabou on several properties with different epsilon values and compare the results.
@@ -121,7 +111,7 @@ or:
 Additional branching heurstics can be found in:
 
 ```bash
-    ./build/Marabou --help
+    ./Marabou --help
 ```
 
 You can also experiment with different verbosity levels, using the flag:
